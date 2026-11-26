@@ -4,7 +4,8 @@
       "Bash(tmutil destinationinfo *)",
       "Skill(update-config)",
       "Skill(update-config:*)",
-      "Bash(grep -v -E '^\\(frontend/\\(android|ios|web|macos|windows|linux\\)/|.*\\\\.lock$\\)')"
+      "Bash(grep -v -E '^\\(frontend/\\(android|ios|web|macos|windows|linux\\)/|.*\\\\.lock$\\)')",
+      "Bash(python3 -c \"import json;d=json.load\\(open\\('data/downloads/manifest.json'\\)\\);print\\('manifest entries:',len\\(d\\) if isinstance\\(d,list\\) else len\\(d.get\\('filings',d\\)\\)\\)\")"
     ],
     "additionalDirectories": [
       "/Users/mohamedashiq/.claude"
