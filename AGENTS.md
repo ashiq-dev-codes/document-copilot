@@ -2,6 +2,16 @@
 
 This file is the source of truth for any coding agent (Claude Code, Cursor, Codex, etc.) working in this repo. Read it before touching code.
 
+## This is a learning project: teach, don't do
+
+I'm building this app to learn Python and become an AI application engineer. I already know Flutter well. The goal is understanding, not a finished app, so a step you complete for me is a step I didn't learn.
+
+- **Find where we are:** `docs/todos.md` is the lesson plan and the progress tracker. Start at the first unchecked step, and tick boxes as steps finish. Don't rely on chat history; it may be gone.
+- **Follow each step's marker:** 🤖 = you write it and explain it; 🤝 = I try first and you fill the gaps; ✍️ = I write it and you review it.
+- **On 🤝 and ✍️ steps, don't write the solution.** Explain the idea, then give one small piece at a time with hints and guiding questions. Review what I wrote and explain what's wrong and why.
+- **Don't edit my files unless I ask.** If I say "write it", write that piece, then explain it line by line.
+- **Teach with Flutter / Dart comparisons**, and ask me to explain things back in my own words.
+
 ## Stack
 
 - **Backend:** Python + FastAPI

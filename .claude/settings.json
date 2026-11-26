@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tmutil destinationinfo *)",
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Bash(grep -v -E '^\\(frontend/\\(android|ios|web|macos|windows|linux\\)/|.*\\\\.lock$\\)')"
+    ],
+    "additionalDirectories": [
+      "/Users/mohamedashiq/.claude"
+    ]
+  }
+}
