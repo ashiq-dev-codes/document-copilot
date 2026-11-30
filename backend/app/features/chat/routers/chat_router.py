@@ -50,7 +50,7 @@ async def stream_reply(
     # already on its way and can't become a 403.
     await service.get_own_thread(user, body.thread_id)
     return StreamingResponse(
-        _as_events(service.stream_fake_reply(body.message)),
+        _as_events(service.stream_fake_reply(body.thread_id, body.message)),
         media_type="text/event-stream",
     )
 

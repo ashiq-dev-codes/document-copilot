@@ -30,6 +30,10 @@ class ChatRepository:
         await self._session.refresh(thread)  # loads created_at, set by the database
         return thread
 
+    async def add_message(self, thread_id: uuid.UUID, role: str, content: str) -> None:
+        self._session.add(ChatMessage(thread_id=thread_id, role=role, content=content))
+        await self._session.commit()
+
     async def list_messages(self, thread_id: uuid.UUID) -> list[ChatMessage]:
         rows = await self._session.scalars(
             select(ChatMessage)

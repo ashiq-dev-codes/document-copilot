@@ -20,12 +20,25 @@ class ChatService:
     async def create_thread(self, user: CurrentUser, title: str) -> ChatThread:
         return await self._repository.create_thread(user.id, title)
 
-    async def stream_fake_reply(self, message: str) -> AsyncIterator[str]:
-        """Sends a fake answer one word at a time, to test streaming before adding AI."""
+    async def stream_fake_reply(
+        self, thread_id: uuid.UUID, message: str
+    ) -> AsyncIterator[str]:
+        """Saves the question, streams a fake answer word by word, then saves the answer."""
+        # Saved on its own, before the answer, so the question gets the earlier
+        # timestamp and the history loads in the right order.
+        await self._repository.add_message(thread_id, "user", message)
+
         reply = f"You asked: {message}. This is a fake answer for now."
+        pieces: list[str] = []
         for word in reply.split():
             await asyncio.sleep(0.1)  # slow enough to watch it arrive word by word
-            yield f"{word} "
+            pieces.append(f"{word} ")
+            yield pieces[-1]
+
+        # Only reached when the whole answer was sent; a half answer is never saved.
+        await self._repository.add_message(
+            thread_id, "assistant", "".join(pieces).strip()
+        )
 
     async def list_messages(
         self, user: CurrentUser, thread_id: uuid.UUID
